@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seafood Delight - Restoran Pesisir</title>
+    <style>
+        :root {
+            --ocean-blue: #acc8e9;
+            --deep-blue: #20262c;
+            --medium-blue: #9bb2ca;
+            --baby-blue: #e0f7fa;
+            --sky-blue: #b3e5fc;
+            --sand: #f5e6d3;
+            --light-sand: #fff8e1;
+            --coral: #778daa;
+            --seaweed: #0f0b29;
+            --white: #ffffff;
+            --gold: #aeadec;
+            --warning-red: #ffcccb;
+            --success-green: #c8e6c9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, 
+                #e0f7fa 0%, 
+                #b3e5fc 25%, 
+                #9bb2ca 45%, 
+                #acc8e9 55%, 
+                #f5e6d3 75%, 
+                #fff8e1 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--deep-blue);
+        }
+        
+        /* Decorative elements */
+        .wave {
+            position: absolute;
+            bottom: 30%;
+            width: 100%;
+            height: 30px;
+            background: 
+                radial-gradient(circle at 10% 100%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 30% 100%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 50% 100%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 70% 100%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 90% 100%, transparent 15px, var(--white) 16px);
+            background-size: 20% 100%;
+            background-repeat: repeat-x;
+        }
+        
+        .wave::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: 
+                radial-gradient(circle at 20% 0%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 40% 0%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 60% 0%, transparent 15px, var(--white) 16px),
+                radial-gradient(circle at 80% 0%, transparent 15px, var(--white) 16px);
+            background-size: 20% 100%;
+            background-repeat: repeat-x;
+        }
+        
+        .decoration {
+            position: absolute;
+            font-size: 24px;
+            z-index: 1;
+        }
+        
+        .starfish {
+            color: var(--gold);
+        }
+        
+        .shell {
+            color: #ffc107;
+            font-size: 28px;
+        }
+        
+        /* App container */
+        .app-container {
+            max-width: 900px;
+            min-height: 700px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+            border: 5px solid var(--medium-blue);
+        }
+        
+        /* Header styles */
+        header {
+            background: var(--ocean-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+            height: 100px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 14px;
+            color: var(--sky-blue);
+        }
+        
+        .header-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: 
+                radial-gradient(circle at 10px 10px, transparent 8px, var(--baby-blue) 9px),
+                radial-gradient(circle at 30px 10px, transparent 8px, var(--baby-blue) 9px),
+                radial-gradient(circle at 50px 10px, transparent 8px, var(--baby-blue) 9px),
+                radial-gradient(circle at 70px 10px, transparent 8px, var(--baby-blue) 9px),
+                radial-gradient(circle at 90px 10px, transparent 8px, var(--baby-blue) 9px);
+            background-size: 30px 20px;
+            background-repeat: repeat-x;
+        }
+        
+        /* Page navigation */
+        .page {
+            display: none;
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--sky-blue);
+        }
+        
+        /* Home page styles */
+        .welcome-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            margin-bottom: 10px;
+        }
+        
+        .welcome-subtitle {
+            text-align: center;
+            color: var(--seaweed);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .nav-btn {
+            width: 280px;
+            height: 55px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-btn {
+            background: var(--medium-blue);
+            color: var(--white);
+        }
+        
+        .order-btn {
+            background: var(--coral);
+            color: var(--white);
+        }
+        
+        .feedback-btn {
+            background: var(--seaweed);
+            color: var(--white);
+        }
+        
+        .info-box {
+            background: var(--light-sand);
+            border: 2px solid var(--sand);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        
+        .info-content {
+            line-height: 1.6;
+            font-size: 13px;
+            color: var(--deep-blue);
+            text-align: center;
+        }
+        
+        .footer-stars {
+            text-align: center;
+            color: var(--gold);
+            font-size: 20px;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--medium-blue);
+        }
+        
+        /* Menu page styles */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 6px 12px;
+            background: var(--white);
+            border: 1px solid var(--sky-blue);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn.active {
+            background: var(--sky-blue);
+            color: var(--white);
+        }
+        
+        .category-btn:hover:not(.active) {
+            background: var(--baby-blue);
+        }
+        
+        .menu-container {
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .menu-item {
+            background: var(--white);
+            border: 2px solid var(--sky-blue);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--ocean-blue);
+            margin-bottom: 5px;
+        }
+        
+        .menu-item-desc {
+            font-size: 12px;
+            color: var(--deep-blue);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .menu-item-price {
+            font-size: 15px;
+            font-weight: bold;
+            color: var(--coral);
+        }
+        
+        .add-btn {
+            background: var(--seaweed);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            padding: 5px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .add-btn:hover {
+            background: #1a163a;
+        }
+        
+        /* Order page styles */
+        .order-container {
+            display: flex;
+            gap: 20px;
+            height: calc(100% - 60px);
+        }
+        
+        .order-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 3px solid var(--medium-blue);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .table-selector {
+            margin-bottom: 20px;
+        }
+        
+        .table-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--ocean-blue);
+        }
+        
+        .table-select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--sky-blue);
+            border-radius: 5px;
+            font-size: 14px;
+            background: var(--white);
+        }
+        
+        .current-order-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--ocean-blue);
+            margin: 15px 0 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--sky-blue);
+        }
+        
+        .order-items-container {
+            flex-grow: 1;
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--baby-blue);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .order-item {
+            background: var(--white);
+            border: 1px solid var(--sky-blue);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .order-item-info {
+            flex-grow: 1;
+        }
+        
+        .order-item-name {
+            font-weight: bold;
+            color: var(--deep-blue);
+        }
+        
+        .order-item-price {
+            font-weight: bold;
+            color: var(--coral);
+            margin-left: 10px;
+        }
+        
+        .remove-btn {
+            background: var(--warning-red);
+            color: #c62828;
+            border: none;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .total-box {
+            background: var(--sand);
+            border: 1px solid var(--ocean-blue);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .total-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--ocean-blue);
+        }
+        
+        .total-amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--coral);
+        }
+        
+        .order-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .action-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cancel-btn {
+            background: var(--coral);
+            color: var(--white);
+        }
+        
+        .submit-btn {
+            background: var(--seaweed);
+            color: var(--white);
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .summary-title {
+            background: var(--sand);
+            color: var(--ocean-blue);
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 15px;
+        }
+        
+        .summary-content {
+            flex-grow: 1;
+            padding: 15px;
+        }
+        
+        .summary-table {
+            font-weight: bold;
+            font-size: 15px;
+            color: var(--ocean-blue);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--sky-blue);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--sky-blue);
+        }
+        
+        .summary-item-name {
+            color: var(--deep-blue);
+        }
+        
+        .summary-item-price {
+            font-weight: bold;
+            color: var(--coral);
+        }
+        
+        .summary-total-label {
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--ocean-blue);
+            margin: 15px 0 8px;
+        }
+        
+        .summary-total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--coral);
+            margin-bottom: 20px;
+        }
+        
+        .summary-note {
+            font-size: 11px;
+            font-style: italic;
+            color: var(--deep-blue);
+            line-height: 1.5;
+        }
+        
+        /* Feedback page styles */
+        .feedback-container {
+            background: var(--white);
+            border: 3px solid var(--medium-blue);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .feedback-instruction {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: var(--deep-blue);
+            line-height: 1.5;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--ocean-blue);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--sky-blue);
+            border-radius: 5px;
+            font-size: 14px;
+            background: var(--white);
+        }
+        
+        .rating-container {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        
+        .rating-input {
+            display: none;
+        }
+        
+        .rating-label {
+            font-size: 32px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .rating-label:hover,
+        .rating-label:hover ~ .rating-label,
+        .rating-input:checked ~ .rating-label {
+            color: var(--gold);
+        }
+        
+        .feedback-textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px 15px;
+            border: 1px solid var(--sky-blue);
+            border-radius: 5px;
+            font-size: 13px;
+            resize: vertical;
+            background: var(--white);
+        }
+        
+        .submit-feedback-btn {
+            background: var(--seaweed);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 25px auto 0;
+            transition: all 0.3s;
+        }
+        
+        .submit-feedback-btn:hover {
+            background: #1a163a;
+            transform: translateY(-2px);
+        }
+        
+        /* Common styles */
+        .back-btn {
+            background: var(--ocean-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: all 0.3s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-btn:hover {
+            background: #8da4c5;
+            transform: translateY(-1px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--ocean-blue);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .app-container {
+                margin: 10px;
+                width: calc(100% - 20px);
+                min-height: auto;
+            }
+            
+            .order-container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .nav-btn {
+                width: 90%;
+            }
+            
+            .menu-item {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements -->
+    <div class="wave"></div>
+    <div class="decoration starfish" style="bottom: 15%; left: 5%;">⭐</div>
+    <div class="decoration shell" style="bottom: 10%; right: 8%;">🐚</div>
+    <div class="decoration starfish" style="bottom: 20%; right: 15%;">⭐</div>
+    <div class="decoration shell" style="bottom: 25%; left: 12%;">🐚</div>
+    <div class="decoration starfish" style="bottom: 8%; left: 25%;">⭐</div>
+    <div class="decoration shell" style="bottom: 18%; right: 25%;">🐚</div>
+    <div class="decoration starfish" style="bottom: 12%; left: 40%;">⭐</div>
+    <div class="decoration shell" style="bottom: 22%; right: 40%;">🐚</div>
+    
+    <div class="app-container">
+        <header>
+            <div class="logo">🌊 SEAFOOD DELIGHT 🌊</div>
+            <div class="tagline">Kelezatan Laut Segar untuk Keluarga Anda</div>
+            <div class="header-wave"></div>
+        </header>
+        
+        <main>
+            <!-- Home Page -->
+            <section id="home-page" class="page active">
+                <h1 class="page-title">Selamat Datang di Seafood Delight!</h1>
+                <div class="welcome-title">Selamat Datang di Seafood Delight!</div>
+                <div class="welcome-subtitle">Nikmati hidangan laut segar langsung dari nelayan lokal</div>
+                
+                <div class="action-buttons">
+                    <button class="nav-btn menu-btn" onclick="showPage('menu-page')">
+                        <span>📖</span> LIHAT MENU
+                    </button>
+                    <button class="nav-btn order-btn" onclick="showPage('order-page')">
+                        <span>🛒</span> PESAN SEKARANG
+                    </button>
+                    <button class="nav-btn feedback-btn" onclick="showPage('feedback-page')">
+                        <span>💬</span> KRITIK & SARAN
+                    </button>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-title">Tentang Restoran Kami</div>
+                    <div class="info-content">
+                        Seafood Delight adalah restoran seafood premium yang menyajikan<br>
+                        hidangan laut segar langsung dari nelayan lokal. Kami menggunakan<br>
+                        bahan-bahan berkualitas tinggi dan bumbu rempah pilihan untuk<br>
+                        menghadirkan cita rasa autentik yang memanjakan lidah Anda.<br><br>
+                        📍 Jl. Pantai Indah No. 123, Jakarta Utara<br>
+                        ⏰ Buka: Senin-Minggu, 10:00 - 22:00 WIB<br>
+                        📞 Reservasi: (021) 555-1234
+                    </div>
+                </div>
+                
+                <div class="footer-stars">★ ✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★ ✦ ✧ ★</div>
+            </section>
+            
+            <!-- Menu Page -->
+            <section id="menu-page" class="page">
+                <h1 class="page-title">📖 DAFTAR MENU SEAFOOD DELIGHT</h1>
+                
+                <div class="category-tabs">
+                    <button class="category-btn active" onclick="filterMenu('Semua')">Semua</button>
+                    <button class="category-btn" onclick="filterMenu('Seafood')">Seafood</button>
+                    <button class="category-btn" onclick="filterMenu('Fish')">Fish</button>
+                    <button class="category-btn" onclick="filterMenu('Shellfish')">Shellfish</button>
+                    <button class="category-btn" onclick="filterMenu('Premium')">Premium</button>
+                    <button class="category-btn" onclick="filterMenu('Side')">Side</button>
+                    <button class="category-btn" onclick="filterMenu('Drink')">Drink</button>
+                    <button class="category-btn" onclick="filterMenu('Dessert')">Dessert</button>
+                </div>
+                
+                <div class="menu-container" id="menu-container">
+                    <!-- Menu items will be inserted here by JavaScript -->
+                </div>
+                
+                <button class="back-btn" onclick="showPage('home-page')">← Kembali ke Beranda</button>
+            </section>
+            
+            <!-- Order Page -->
+            <section id="order-page" class="page">
+                <h1 class="page-title">🛒 HALAMAN PEMESANAN</h1>
+                
+                <div class="order-container">
+                    <div class="order-column">
+                        <div class="table-selector">
+                            <label class="table-label">Nomor Meja:</label>
+                            <select class="table-select" id="table-number">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        
+                        <div class="current-order-title">Pesanan Anda:</div>
+                        
+                        <div class="order-items-container" id="order-items-list">
+                            <!-- Order items will be inserted here by JavaScript -->
+                            <div class="empty-state">
+                                <div class="empty-state-icon">🛒</div>
+                                <div>Belum ada pesanan</div>
+                                <div>Klik 'Tambah' pada menu untuk memesan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="total-box">
+                            <div class="total-label">Total Pesanan:</div>
+                            <div class="total-amount" id="total-amount">Rp 0</div>
+                        </div>
+                        
+                        <div class="order-actions">
+                            <button class="action-btn cancel-btn" onclick="cancelOrder()">❌ BATALKAN PESANAN</button>
+                            <button class="action-btn submit-btn" onclick="submitOrder()">✅ KIRIM PESANAN</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-column">
+                        <div class="summary-title">📝 RINGKASAN PESANAN</div>
+                        <div class="summary-content" id="order-summary">
+                            <!-- Order summary will be inserted here by JavaScript -->
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📋</div>
+                                <div>Belum ada pesanan</div>
+                                <div>Silakan tambahkan item dari menu</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="back-btn" onclick="showPage('home-page')">← Kembali ke Beranda</button>
+            </section>
+            
+            <!-- Feedback Page -->
+            <section id="feedback-page" class="page">
+                <h1 class="page-title">💬 KRITIK & SARAN PELANGGAN</h1>
+                
+                <div class="feedback-container">
+                    <div class="feedback-instruction">
+                        Kami menghargai masukan Anda untuk meningkatkan pelayanan kami
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nama (Opsional):</label>
+                        <input type="text" class="form-input" id="feedback-name" placeholder="Nama Anda">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Beri Rating:</label>
+                        <div class="rating-container">
+                            <input type="radio" id="star5" name="rating" class="rating-input" value="5" checked>
+                            <label for="star5" class="rating-label">★</label>
+                            <input type="radio" id="star4" name="rating" class="rating-input" value="4">
+                            <label for="star4" class="rating-label">★</label>
+                            <input type="radio" id="star3" name="rating" class="rating-input" value="3">
+                            <label for="star3" class="rating-label">★</label>
+                            <input type="radio" id="star2" name="rating" class="rating-input" value="2">
+                            <label for="star2" class="rating-label">★</label>
+                            <input type="radio" id="star1" name="rating" class="rating-input" value="1">
+                            <label for="star1" class="rating-label">★</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Kritik & Saran:</label>
+                        <textarea class="feedback-textarea" id="feedback-text" placeholder="Tulis kritik atau saran Anda di sini..."></textarea>
+                    </div>
+                    
+                    <button class="submit-feedback-btn" onclick="submitFeedback()">KIRIM MASUKAN</button>
+                </div>
+                
+                <button class="back-btn" onclick="showPage('home-page')">← Kembali ke Beranda</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Menu items data
+        const menuItems = [
+            {"name": "Kepiting Saus Padang", "price": 85000, "category": "Seafood", "desc": "Kepiting segar dimasak dengan bumbu padang khas"},
+            {"name": "Udang Goreng Tepung", "price": 65000, "category": "Seafood", "desc": "Udang besar goreng tepung renyah"},
+            {"name": "Ikan Bakar Gurame", "price": 75000, "category": "Fish", "desc": "Ikan gurame bakar bumbu rujak"},
+            {"name": "Cumi Saus Tiram", "price": 60000, "category": "Seafood", "desc": "Cumi segar dengan saus tiram spesial"},
+            {"name": "Kerang Saus Pedas", "price": 55000, "category": "Shellfish", "desc": "Kerang darah dimasak saus pedas"},
+            {"name": "Lobster Panggang", "price": 150000, "category": "Premium", "desc": "Lobster segar panggang mentega"},
+            {"name": "Paket Nasi Putih", "price": 8000, "category": "Side", "desc": "Nasi putih pulen"},
+            {"name": "Es Kelapa Muda", "price": 15000, "category": "Drink", "desc": "Kelapa muda segar + sirup"},
+            {"name": "Jus Alpukat", "price": 18000, "category": "Drink", "desc": "Jus alpukat kocok susu"},
+            {"name": "Es Teh Manis", "price": 10000, "category": "Drink", "desc": "Teh tubruk + gula jawa"},
+            {"name": "Puding Laut", "price": 12000, "category": "Dessert", "desc": "Puding rumput laut segar"},
+            {"name": "Es Campur Seafood", "price": 25000, "category": "Dessert", "desc": "Es campur dengan jelly rumput laut"}
+        ];
+        
+        // Application state
+        let currentOrder = [];
+        let orderHistory = [];
+        let currentCategory = "Semua";
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load order history from localStorage if available
+            loadOrderHistory();
+            
+            // Display menu items
+            displayMenuItems();
+            
+            // Set up table number change event
+            document.getElementById('table-number').addEventListener('change', updateOrderSummary);
+        });
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Refresh order page if needed
+            if (pageId === 'order-page') {
+                renderOrderItems();
+                updateOrderSummary();
+            }
+        }
+        
+        // Menu filtering
+        function filterMenu(category) {
+            currentCategory = category;
+            
+            // Update active category button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Display filtered menu items
+            displayMenuItems();
+        }
+        
+        // Display menu items based on current category
+        function displayMenuItems() {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            
+            // Filter items based on current category
+            const itemsToDisplay = currentCategory === "Semua" 
+                ? menuItems 
+                : menuItems.filter(item => item.category === currentCategory);
+            
+            if (itemsToDisplay.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <div>Tidak ada menu dalam kategori ini</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Create menu item elements
+            itemsToDisplay.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'menu-item';
+                itemElement.innerHTML = `
+                    <div class="menu-item-name">${item.name}</div>
+                    <div class="menu-item-desc">${item.desc}</div>
+                    <div class="menu-item-footer">
+                        <div class="menu-item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                        <button class="add-btn" onclick="addToOrder('${item.name.replace(/'/g, "\\'")}')">➕ Tambah</button>
+                    </div>
+                `;
+                container.appendChild(itemElement);
+            });
+        }
+        
+        // Add item to order
+        function addToOrder(itemName) {
+            const item = menuItems.find(i => i.name === itemName);
+            
+            if (!item) return;
+            
+            // Check if item already exists in order
+            const existingItem = currentOrder.find(orderItem => orderItem.name === itemName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                currentOrder.push({
+                    name: item.name,
+                    price: item.price,
+                    quantity: 1,
+                    category: item.category
+                });
+            }
+            
+            // Show success message
+            alert(`${item.name} ditambahkan ke pesanan!`);
+            
+            // Update order display if on order page
+            if (document.getElementById('order-page').classList.contains('active')) {
+                renderOrderItems();
+                updateOrderSummary();
+            }
+        }
+        
+        // Render current order items
+        function renderOrderItems() {
+            const container = document.getElementById('order-items-list');
+            
+            if (currentOrder.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🛒</div>
+                        <div>Belum ada pesanan</div>
+                        <div>Klik 'Tambah' pada menu untuk memesan</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            currentOrder.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <div class="order-item-info">
+                        <div class="order-item-name">${item.name} (x${item.quantity})</div>
+                    </div>
+                    <div style="display:flex; align-items:center;">
+                        <div class="order-item-price">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</div>
+                        <button class="remove-btn" onclick="removeFromOrder(${index})">✕ Hapus</button>
+                    </div>
+                `;
+                container.appendChild(itemElement);
+            });
+        }
+        
+        // Remove item from order
+        function removeFromOrder(index) {
+            const removedItem = currentOrder.splice(index, 1)[0];
+            alert(`${removedItem.name} dihapus dari pesanan`);
+            
+            // Update displays
+            renderOrderItems();
+            updateOrderSummary();
+        }
+        
+        // Update order summary
+        function updateOrderSummary() {
+            const summaryContainer = document.getElementById('order-summary');
+            const tableNumber = document.getElementById('table-number').value;
+            
+            if (currentOrder.length === 0) {
+                summaryContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <div>Belum ada pesanan</div>
+                        <div>Silakan tambahkan item dari menu</div>
+                    </div>
+                `;
+                document.getElementById('total-amount').textContent = 'Rp 0';
+                return;
+            }
+            
+            // Calculate total
+            const total = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Build summary HTML
+            let summaryHTML = `
+                <div class="summary-table">Meja Nomor: ${tableNumber}</div>
+            `;
+            
+            currentOrder.forEach(item => {
+                summaryHTML += `
+                    <div class="summary-item">
+                        <div class="summary-item-name">${item.name} x${item.quantity}</div>
+                        <div class="summary-item-price">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</div>
+                    </div>
+                `;
+            });
+            
+            summaryHTML += `
+                <div style="margin: 15px 0; border-bottom: 2px solid var(--sky-blue);"></div>
+                <div class="summary-total-label">TOTAL:</div>
+                <div class="summary-total-amount">Rp ${total.toLocaleString('id-ID')}</div>
+                <div class="summary-note">* Pesanan akan dikirim ke dapur setelah dikonfirmasi</div>
+            `;
+            
+            summaryContainer.innerHTML = summaryHTML;
+            document.getElementById('total-amount').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+        
+        // Cancel entire order
+        function cancelOrder() {
+            if (confirm('Batalkan seluruh pesanan?')) {
+                currentOrder = [];
+                document.getElementById('table-number').value = '1';
+                alert('Pesanan berhasil dibatalkan');
+                renderOrderItems();
+                updateOrderSummary();
+            }
+        }
+        
+        // Submit order
+        function submitOrder() {
+            if (currentOrder.length === 0) {
+                alert('Pesanan masih kosong!');
+                return;
+            }
+            
+            const tableNumber = document.getElementById('table-number').value;
+            const total = currentOrder.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (confirm(`Kirim pesanan untuk Meja ${tableNumber}?\nTotal: Rp ${total.toLocaleString('id-ID')}`)) {
+                // Create order data
+                const orderData = {
+                    table: tableNumber,
+                    items: JSON.parse(JSON.stringify(currentOrder)), // Deep copy
+                    total: `Rp ${total.toLocaleString('id-ID')}`,
+                    timestamp: new Date().toLocaleString('id-ID', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    })
+                };
+                
+                // Add to order history
+                orderHistory.push(orderData);
+                
+                // Save to localStorage
+                saveOrderHistory();
+                
+                // Reset current order
+                currentOrder = [];
+                
+                // Show success message
+                alert(`Pesanan untuk Meja ${orderData.table} berhasil dikirim!\nTotal: ${orderData.total}\nWaktu: ${orderData.timestamp}\n\nPesanan akan segera diproses oleh dapur kami.`);
+                
+                // Return to home page
+                showPage('home-page');
+            }
+        }
+        
+        // Submit feedback
+        function submitFeedback() {
+            const name = document.getElementById('feedback-name').value.trim() || 'Pelanggan';
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const feedback = document.getElementById('feedback-text').value.trim();
+            
+            if (!feedback) {
+                alert('Silakan isi kritik atau saran terlebih dahulu!');
+                return;
+            }
+            
+            // Create feedback data
+            const feedbackData = {
+                name: name,
+                rating: parseInt(rating),
+                feedback: feedback,
+                timestamp: new Date().toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                })
+            };
+            
+            // Save to localStorage
+            saveFeedback(feedbackData);
+            
+            // Show success message
+            const stars = '★'.repeat(feedbackData.rating) + '☆'.repeat(5 - feedbackData.rating);
+            alert(`Terima kasih atas masukan Anda, ${name}!\nRating: ${stars}\n\nMasukan Anda telah kami terima dan akan menjadi bahan evaluasi kami.`);
+            
+            // Reset form
+            document.getElementById('feedback-name').value = '';
+            document.getElementById('feedback-text').value = '';
+            document.getElementById('star5').checked = true;
+        }
+        
+        // Save order history to localStorage
+        function saveOrderHistory() {
+            localStorage.setItem('seafood_order_history', JSON.stringify(orderHistory));
+        }
+        
+        // Load order history from localStorage
+        function loadOrderHistory() {
+            const savedHistory = localStorage.getItem('seafood_order_history');
+            if (savedHistory) {
+                orderHistory = JSON.parse(savedHistory);
+            }
+        }
+        
+        // Save feedback to localStorage
+        function saveFeedback(feedbackData) {
+            // Get existing feedback or initialize empty array
+            let feedbackHistory = JSON.parse(localStorage.getItem('seafood_feedback_history')) || [];
+            
+            // Add new feedback
+            feedbackHistory.push(feedbackData);
+            
+            // Save back to localStorage
+            localStorage.setItem('seafood_feedback_history', JSON.stringify(feedbackHistory));
+        }
+    </script>
+</body>
+</html>
